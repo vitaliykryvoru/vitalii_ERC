@@ -14,7 +14,6 @@ ir_ws
             │           ├── robot_startup.sh
             │           └── team_info.txt
             └── README.md
-
 ``
 
 
