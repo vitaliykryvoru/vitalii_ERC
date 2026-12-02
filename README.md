@@ -3,4 +3,5 @@
 - **bold**
 - *hold*
 - ***gold***
+- cold
 
