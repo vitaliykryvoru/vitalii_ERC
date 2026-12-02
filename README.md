@@ -18,7 +18,7 @@ ir_ws
 
 
 
-# Session 1 - Get Familiar with the Tools #
+# Session 1 - Get Familiar with the Tools 
 
 # Session 2 - Shape Your Robot in Simulation
 
@@ -30,4 +30,7 @@ ir_ws
 
 # Session 6 - Bring Intelligence to Your Robot
 
+
+
+# Project
 
