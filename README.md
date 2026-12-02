@@ -6,14 +6,14 @@
   
 ```
 ir_ws
-│   └── src
-│       └── vitalii_ERC
-│           ├── ir_ws
-│           │   └── src
-│           │       └── session1
-│           │           ├── robot_startup.sh
-│           │           └── team_info.txt
-│           └── README.md
+    └── src
+        └── vitalii_ERC
+            ├── ir_ws
+            │   └── src
+            │       └── session1
+            │           ├── robot_startup.sh
+            │           └── team_info.txt
+            └── README.md
 
 ``
 
