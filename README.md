@@ -4,7 +4,7 @@
 - **ERC**
 - **PXOENYX1**
   
-``├── README.md
+```├── README.md
 ├── robot_startup.sh
 └── team_info.txt
 ``
