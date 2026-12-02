@@ -17,3 +17,17 @@ ir_ws
 ``
 
 
+
+#Session 1 - Get Familiar with the Tools
+
+#Session 2 - Shape Your Robot in Simulation
+
+#Session 3 - Build the Foundations of Your Robot
+
+#Session 4 - Bring Your Robot to Life
+
+#Session 5 - Connect the Mind of Your Robot
+
+#Session 6 - Bring Intelligence to Your Robot
+
+
