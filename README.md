@@ -1,6 +1,6 @@
 # vitalii_ERC
-**
-- bold
-- hold
-- gold
-**
+
+- **bold**
+- *hold*
+- ***gold***
+
