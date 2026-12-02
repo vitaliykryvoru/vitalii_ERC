@@ -1,7 +1,5 @@
 # vitalii_ERC
 
-- **bold**
-- *hold*
-- ***gold***
-- cold
-
+- **Vitalii**
+- **ERC**
+- **PXOENYX1**
