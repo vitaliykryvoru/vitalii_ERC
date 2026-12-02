@@ -14,11 +14,11 @@ ir_ws
             │           ├── robot_startup.sh
             │           └── team_info.txt
             └── README.md
-``
 
 
 
-# Session 1 - Get Familiar with the Tools
+
+# Session 1 - Get Familiar with the Tools #
 
 # Session 2 - Shape Your Robot in Simulation
 
