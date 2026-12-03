@@ -5,7 +5,7 @@ echo "
 Vitalii Kryvoruchko
 PUCRA
 Team 1
-my_robot
+robot
 
 vitalii_jpl@servervitalii:~/Desktop/ir_ws/src/session1$
 
