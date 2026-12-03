@@ -2,7 +2,7 @@
 
 - **Vitalii**
 - **ERC**
-- **PXOENYX1**
+- **robot**
   
 ```
 ir_ws
