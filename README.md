@@ -155,10 +155,10 @@ A **link** is one part of a robot. For example, the robot body or its wheels. Ea
 
 A **joint** connects two links together. It defines how the parts are connected and if they can move.
 
-<img width="2462" height="1540" alt="image" src="https://github.com/user-attachments/assets/286a898b-abb9-4de1-8965-f6f8cd36d2f4" />
-
-
 There are different types of joints. In my robot I use fixed joints, which do not allow movement, and continuous joints, which allow wheels to rotate.
+
+<img width="2462" height="1540" alt="image" src="https://github.com/user-attachments/assets/4e27e3c0-14d9-4cc6-a6d2-7de41f0996ac" />
+
 # Session 3 - Build the Foundations of Your Robot
 To be completed.
 # Session 4 - Bring Your Robot to Life
