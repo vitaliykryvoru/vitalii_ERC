@@ -113,7 +113,8 @@ When I enter the name of my script in the terminal, it executes all the commands
 
 Screenshot of the script output:
 
-[Insert screenshot here]
+<img width="2442" height="940" alt="image" src="https://github.com/user-attachments/assets/d3855ee7-d701-47a4-9e98-f07d4b47c060" />
+
 
 ## 5. Difference Between Git and GitHub
 
