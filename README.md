@@ -5,15 +5,16 @@
 - **robot**
   
 ```
-ir_ws
+├── ir_ws
     └── src
         └── vitalii_ERC
-            ├── ir_ws
-            │   └── src
-            │       └── session1
-            │           ├── robot_startup.sh
-            │           └── team_info.txt
-            └── README.md
+            ├── README.md
+            ├── session1
+            │   ├── robot_startup.sh
+            │   └── team_info.txt
+            └── session2
+                ├── robot_rviz.sh
+                └── robot.urdf
 ```
 
 
