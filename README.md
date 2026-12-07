@@ -46,8 +46,7 @@
 # Session 1 - Get Familiar with the Tools 
 Overview
 
-First session was mostly terminal stuff. We made the workspace and played around with the basic commands (ls, cd, mkdir, cp, mv, rm...). Then we wrote robot_startup.sh, a Bash script that prints a welcome message, the content of team_info.txt, the path of the script and the files in session1. We also added some ASCII art with figlet for the extra. After that we created the private GitHub repo, added the teacher and my teammate, set up SSH, cloned it and pushed everything with git.
-
+First session was mostly terminal stuff. I made the workspace and played around with the basic commands (ls, cd, mkdir, cp, mv, rm...). Then I wrote robot_startup.sh, a Bash script that prints a welcome message, the content of team_info.txt, the path of the script and the files in session1.  After that I creat the private GitHub repo.
 How to Run
 
 From the root of the repo:
@@ -57,10 +56,49 @@ chmod +x robot_startup.sh
 ./robot_startup.sh
 
 # Session 2 - Shape Your Robot in Simulation
+Here I built the robot in URDF (robot.urdf). It's a differential drive robot: a box for the chassis (base_link), two cylinder wheels with continuous joints and a small sphere as caster wheel with a fixed joint. There's also an empty base_footprint link connected with base_joint so the wheels touch the ground and don't go underneath it. Chassis has one color and wheels have another one. I check everything in RViz2 while building it. The script robot_rviz.sh opens it for us so we don't need to type the long command every time.
 
+How to Run
+
+From the root of the repo:
+
+bash
+cd session2
+chmod +x robot_rviz.sh
+./robot_rviz.sh
+
+It's the same as running this by hand:
+
+bash
+cd session2
+ros2 launch urdf_tutorial display.launch.py model:=$(pwd)/robot.urdf
+
+If the wheels look like they are underground, change Fixed Frame in RViz2 to base_footprint.
 
 # Session 3 - Build the Foundations of Your Robot
-To be completed.
+
+Overview
+
+This one had two parts. In the first one we wrote the Python brain of the robot, robot_brain.py, for the Robot Run game. It reads the three sensors (left, front, right) from scan.ranges, prints them, and decides what to do: go forward if the front is free, otherwise turn to the side that has more space, and stop if there is nowhere safe to go. Every decision gets printed as DECISION: ....
+
+In the second part we made the ROS 2 package robot_description with the URDF from session 2 inside (urdf/robot.urdf). The launch file launch/display.launch.py starts robot_state_publisher, joint_state_publisher_gui and RViz2. The RViz2 setup is saved in the rviz folder (urdf_config.rviz) so it opens with the robot already visible and we don't need to configure it every time.
+
+How to Run
+
+Robot Run (T = test mode, G = game mode, Space = new test or start, R = reset, Esc = exit). It has to be run from inside session3, because that's where robot_arcade is:
+
+bash
+cd session3
+python3 robot_brain.py
+
+Robot in RViz2. The colcon build must be done from the workspace folder (the one that has src inside, not src itself), and the repo has to be inside src. Build again if you change something in the package:
+
+bash
+cd ~/ir_ws
+colcon build
+source install/setup.bash
+ros2 launch robot_description display.launch.py
+
 # Session 4 - Bring Your Robot to Life
 To be completed.
 # Session 5 - Connect the Mind of Your Robot
