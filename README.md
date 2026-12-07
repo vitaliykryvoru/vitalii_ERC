@@ -44,7 +44,17 @@
 
 
 # Session 1 - Get Familiar with the Tools 
+Overview
 
+First session was mostly terminal stuff. We made the workspace and played around with the basic commands (ls, cd, mkdir, cp, mv, rm...). Then we wrote robot_startup.sh, a Bash script that prints a welcome message, the content of team_info.txt, the path of the script and the files in session1. We also added some ASCII art with figlet for the extra. After that we created the private GitHub repo, added the teacher and my teammate, set up SSH, cloned it and pushed everything with git.
+
+How to Run
+
+From the root of the repo:
+
+cd session1
+chmod +x robot_startup.sh
+./robot_startup.sh
 
 # Session 2 - Shape Your Robot in Simulation
 
