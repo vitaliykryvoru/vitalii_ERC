@@ -22,6 +22,19 @@
         <origin xyz="0 0 0" rpy="0 0 0"/>
         <material name="blue" />
      </visual>
+     <inertial>
+        <origin xyz="0 0 0.1" rpy="0 0 0" />
+        <mass value="5" />
+        <inertia ixx="0.083" ixy="0" ixz="0"
+        iyy="0.167" iyz="0"
+        izz="0.217" />
+     </inertial>
+     <collision>
+        <geometry>
+            <box size="0.6 0.4 0.2" />
+        </geometry>
+        <origin xyz="0 0 0.1" rpy="0 0 0" />
+    </collision>
     </link>
 
     <link name="left_wheel">
@@ -32,6 +45,11 @@
         <origin xyz="0 0 0" rpy="0 0 0"/>
         <material name="transperent_grey" />
      </visual>
+     <inertial>
+        <origin xyz="0 0 0" rpy="1.5708 0 0" />
+        <mass value="1.0" />
+        <inertia ixx="0.0027" ixy="0" ixz="0" iyy="0.0027" iyz="0" izz="0.005" />
+    </inertial>
     </link>
     
      <link name="right_wheel">
@@ -42,6 +60,11 @@
         <origin xyz="0 0 0" rpy="0 0 0"/>
         <material name="transperent_grey" />
      </visual>
+     <inertial>
+        <origin xyz="0 0 0" rpy="1.5708 0 0" />
+        <mass value="1.0" />
+        <inertia ixx="0.0027" ixy="0" ixz="0" iyy="0.0027" iyz="0" izz="0.005" />
+    </inertial>
     </link>
 
     <link name="caster_wheel">
@@ -52,7 +75,13 @@
         <origin xyz="0 0 0" rpy="0 0 0"/>
         <material name="transperent_grey"/>
      </visual>
+     <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <mass value="0.5" />
+        <inertia ixx="0.0005" ixy="0" ixz="0" iyy="0.0005" iyz="0" izz="0.0005" />
+    </inertial>
     </link>
+    
 
 
 <!-- JOINTS -->
