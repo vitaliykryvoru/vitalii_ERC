@@ -8,6 +8,7 @@ RUN apt-get update && apt-get install -y \
     ros-humble-ros-gz \
     ros-humble-ign-ros2-control \
     ros-humble-rviz2 \
+    ros-humble-rqt-graph \
     ros-humble-controller-manager \
     ros-humble-robot-state-publisher \
     ros-humble-joint-state-publisher \

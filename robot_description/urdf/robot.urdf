@@ -50,6 +50,12 @@
         <mass value="1.0" />
         <inertia ixx="0.0027" ixy="0" ixz="0" iyy="0.0027" iyz="0" izz="0.005" />
     </inertial>
+     <collision>
+        <geometry>
+         <cylinder radius="0.1" length="0.05"/>
+        </geometry>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </collision>
     </link>
     
      <link name="right_wheel">
@@ -65,6 +71,12 @@
         <mass value="1.0" />
         <inertia ixx="0.0027" ixy="0" ixz="0" iyy="0.0027" iyz="0" izz="0.005" />
     </inertial>
+    <collision>
+        <geometry>
+         <cylinder radius="0.1" length="0.05"/>
+        </geometry>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </collision> 
     </link>
 
     <link name="caster_wheel">
@@ -80,6 +92,12 @@
         <mass value="0.5" />
         <inertia ixx="0.0005" ixy="0" ixz="0" iyy="0.0005" iyz="0" izz="0.0005" />
     </inertial>
+    <collision>
+        <geometry>
+         <sphere radius="0.05"/>
+        </geometry>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </collision>
     </link>
     
 
@@ -111,5 +129,35 @@
         <child link="caster_wheel"/>
         <origin xyz="0.2 0 -0.12" rpy="0 0 0"/>
     </joint>
+
+
+
+    <gazebo>
+        <plugin
+            filename="libignition-gazebo-diff-drive-system.so"
+            name="ignition::gazebo::systems::DiffDrive">
+
+            <left_joint>base_to_left_wheel_joint</left_joint>
+            <right_joint>base_to_right_wheel_joint</right_joint>
+
+            <wheel_separation>0.45</wheel_separation>
+            <wheel_radius>0.1</wheel_radius>
+
+            <odom_publish_frequency>50</odom_publish_frequency>
+
+            <topic>/cmd_vel</topic>
+            <odom_topic>/model/robot/odometry</odom_topic>
+            <tf_topic>/model/robot/tf</tf_topic>
+
+            <frame_id>odom</frame_id>
+            <child_frame_id>base_footprint</child_frame_id>
+
+        </plugin>
+    </gazebo>
+
+    <gazebo reference="caster_wheel">
+        <mu1>0.1</mu1>
+        <mu2>0.1</mu2>
+    </gazebo>
 
 </robot>
