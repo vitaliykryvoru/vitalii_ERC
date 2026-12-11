@@ -19,6 +19,7 @@ RUN apt-get update && apt-get install -y \
     ros-humble-urdf-tutorial \
     ros-humble-nav2-msgs \
     ros-humble-teleop-twist-keyboard \
+    python3-pygame \
     python3-colcon-common-extensions \
     mesa-utils \
     git \
