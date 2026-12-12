@@ -168,7 +168,50 @@ source install/setup.bash
 ros2 launch robot_description display.launch.py
 
 # Session 4 - Bring Your Robot to Life
-To be completed.
+GOAL
+The goal of this session was to prepare the robot for physics-based simulation. I added mass, inertia and collision properties to the URDF, launched the robot in Gazebo Fortress and set up differential-drive control through ROS 2.
+PROBLEM AND SOLUTION
+The course environment was prepared for AMD64, but my computer uses ARM64 (aarch64). The original Docker image did not run and returned an exec format error. I changed the Docker base image to the ARM64-compatible ros:humble image and used Gazebo Fortress with ros_gz instead of the Gazebo Classic setup from the instructions.
+TO OPEN FILES
+nano ~/ir_ws/src/vitalii_ERC/session4/Dockerfile
+nano ~/ir_ws/src/vitalii_ERC/robot_description/urdf/robot.urdf
+nano ~/ir_ws/src/vitalii_ERC/session4/robot_bringup/launch/robot.launch.py
+nano ~/ir_ws/src/vitalii_ERC/session4/robot_bringup/CMakeLists.txt
+TO RUN THE SIMULATION
+TERMINAL 1 (Ubuntu host - start the container)
+
+
+
+cd ~/ir_ws/src/vitalii_ERC/session4
+./start_container.sh
+TERMINAL 2 (inside Docker - build and launch Gazebo + RViz)
+
+
+
+source /opt/ros/humble/setup.bash
+cd ~/ir_ws
+colcon build --packages-select robot_description robot_bringup --symlink-install
+source install/setup.bash
+ros2 launch robot_bringup robot.launch.py
+TERMINAL 3 (inside Docker - cmd_vel bridge)
+
+
+
+source /opt/ros/humble/setup.bash
+source ~/ir_ws/install/setup.bash
+ros2 run ros_gz_bridge parameter_bridge \
+'/cmd_vel@geometry_msgs/msg/Twist]ignition.msgs.Twist'
+TERMINAL 4 (inside Docker - keyboard control)
+
+
+
+source /opt/ros/humble/setup.bash
+source ~/ir_ws/install/setup.bash
+ros2 run teleop_twist_keyboard teleop_twist_keyboard \
+--ros-args -r cmd_vel:=/cmd_vel
+To open another Docker terminal from Ubuntu, use:
+cd ~/ir_ws/src/vitalii_ERC/session4
+./enter_container.sh
 # Session 5 - Connect the Mind of Your Robot
 To be completed.
 # Session 6 - Bring Intelligence to Your Robot
