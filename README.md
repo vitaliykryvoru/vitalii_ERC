@@ -213,7 +213,55 @@ To open another Docker terminal from Ubuntu, use:
 cd ~/ir_ws/src/vitalii_ERC/session4
 ./enter_container.sh
 # Session 5 - Connect the Mind of Your Robot
-To be completed.
+The goal of this session was to organize the robot's decision logic in a Python RobotBrain class and then turn it into a ROS 2 node. The brain receives sensor data on /scan, decides how the robot should move and publishes velocity commands on /cmd_vel.
+PROBLEM AND SOLUTION
+My computer uses ARM64, while the original course environment was prepared for AMD64. I continued using the ARM64-compatible Docker image prepared in Session 4. Robot Run also stopped at first because Pygame was missing, so I added python3-pygame to the Dockerfile and rebuilt the image.
+TO OPEN FILES
+nano ~/ir_ws/src/vitalii_ERC/session5/robot_brain.py
+nano ~/ir_ws/src/vitalii_ERC/session5/robot_control/robot_control/robot_brain.py
+nano ~/ir_ws/src/vitalii_ERC/session5/robot_control/setup.py
+nano ~/ir_ws/src/vitalii_ERC/session4/Dockerfile
+PART 1 - PYTHON ROBOT BRAIN
+TERMINAL 1 (Ubuntu host - run the class-based controller)
+
+
+
+cd ~/ir_ws/src/vitalii_ERC/session5
+export PYTHONPATH="$HOME/ir_ws/src/vitalii_ERC/session3:$PYTHONPATH"
+python3 robot_brain.py
+Use Test mode and press Space. Press G to enter Game mode.
+PART 2 - ROS 2 ROBOT RUN
+TERMINAL 1 (inside Docker - launch Robot Run)
+
+
+
+source /opt/ros/humble/setup.bash
+source ~/ir_ws/install/setup.bash
+ros2 launch robot_run_ros robot_run.launch.py
+TERMINAL 2 (inside Docker - run RobotBrain)
+
+
+
+source /opt/ros/humble/setup.bash
+source ~/ir_ws/install/setup.bash
+ros2 run robot_control robot_brain
+TERMINAL 3 (inside Docker - inspect ROS 2)
+
+
+
+source /opt/ros/humble/setup.bash
+source ~/ir_ws/install/setup.bash
+ros2 node list
+ros2 topic list
+ros2 topic info /scan --verbose
+ros2 topic info /cmd_vel --verbose
+BUILD THE ROS 2 PACKAGES
+Run this inside the Docker container after changing the ROS 2 package:
+source /opt/ros/humble/setup.bash
+cd ~/ir_ws
+colcon build --packages-select robot_run_ros robot_control --symlink-install
+source install/setup.bash
+To start the container from Ubuntu, use ./start_container.sh once. Open additional container terminals with ./enter_container.sh from ~/ir_ws/src/vitalii_ERC/session4.
 # Session 6 - Bring Intelligence to Your Robot
 
 
