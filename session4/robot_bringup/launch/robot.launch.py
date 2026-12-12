@@ -1,4 +1,5 @@
 import os
+import xml.etree.ElementTree as ET
 
 from ament_index_python.packages import get_package_share_path
 
@@ -9,6 +10,7 @@ from launch.substitutions import Command
 
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
+
 
 def generate_launch_description():
 
@@ -27,6 +29,35 @@ def generate_launch_description():
         'urdf_config.rviz'
     )
 
+    # Get robot bringup package
+    bringup_path = get_package_share_path('robot_bringup')
+
+    # Select Gazebo world
+    world_path = os.path.join(
+        bringup_path,
+        'worlds',
+        'maze_1.world'
+    )
+
+    # Read the actual world name from the world file
+    world_root = ET.parse(world_path).getroot()
+
+    world_element = world_root.find('world')
+
+    if world_element is None:
+        raise RuntimeError(
+            f"No <world> element found in {world_path}"
+        )
+
+    world_name = world_element.get('name')
+
+    if not world_name:
+        raise RuntimeError(
+            f"No world name found in {world_path}"
+        )
+
+    print(f"Selected Gazebo world: {world_name}")
+
     # Get Gazebo Fortress launch file
     ros_gz_sim_path = get_package_share_path('ros_gz_sim')
 
@@ -36,18 +67,13 @@ def generate_launch_description():
         'gz_sim.launch.py'
     )
 
-    # Gazebo Fortress empty world
-    world_path = (
-        '/usr/share/ignition/ignition-gazebo6/worlds/empty.sdf'
-    )
-
     # Process robot URDF using Xacro
     robot_description = ParameterValue(
         Command(['xacro ', urdf_path]),
         value_type=str
     )
 
-    # Start Gazebo Fortress with GUI
+    # Start Gazebo Fortress with selected world
     gazebo = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(gz_launch_path),
         launch_arguments={
@@ -78,7 +104,7 @@ def generate_launch_description():
         output='screen'
     )
 
-    # Start RViz2 with the saved configuration
+    # Start RViz2 with saved configuration
     rviz2_node = Node(
         package='rviz2',
         executable='rviz2',
@@ -87,13 +113,13 @@ def generate_launch_description():
         output='screen'
     )
 
-    # Spawn URDF model into Gazebo Fortress
+    # Spawn robot into the selected Gazebo world
     spawn_robot = Node(
         package='ros_gz_sim',
         executable='create',
         name='spawn_robot',
         arguments=[
-            '-world', 'empty',
+            '-world', world_name,
             '-file', urdf_path,
             '-name', 'robot',
             '-x', '0.0',
@@ -115,3 +141,7 @@ def generate_launch_description():
             actions=[spawn_robot]
         )
     ])
+
+
+def main():
+    pass
