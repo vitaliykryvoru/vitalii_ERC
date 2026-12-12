@@ -5,39 +5,107 @@
 - **robot**
   
 ```
-── vitalii_ERC
-    ├── README.md
-    ├── robot_description
-    │   ├── CMakeLists.txt
-    │   ├── launch
-    │   │   └── display.launch.py
-    │   ├── package.xml
-    │   ├── rviz
-    │   └── urdf
-    │       └── robot.urdf
-    ├── session1
-    │   ├── robot_startup.sh
-    │   └── team_info.txt
-    ├── session2
-    │   ├── robot_rviz.sh
-    │   └── robot.urdf
-    └── session3
-        ├── launch
-        │   └── display.launch.py
-        ├── robot_arcade
-        │   ├── assets
-        │   │   └── upc_logo.png
-        │   ├── constants.py
-        │   ├── game.py
+.
+├── README.md
+├── robot_description
+│   ├── CMakeLists.txt
+│   ├── launch
+│   │   └── display.launch.py
+│   ├── package.xml
+│   ├── rviz
+│   │   └── urdf_config.rviz
+│   └── urdf
+│       └── robot.urdf
+├── session1
+│   ├── robot_startup.sh
+│   └── team_info.txt
+├── session2
+│   ├── robot_rviz.sh
+│   └── robot.urdf
+├── session3
+│   ├── launch
+│   │   └── display.launch.py
+│   ├── robot_arcade
+│   │   ├── assets
+│   │   │   └── upc_logo.png
+│   │   ├── constants.py
+│   │   ├── game.py
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── constants.cpython-310.pyc
+│   │   │   ├── game.cpython-310.pyc
+│   │   │   ├── __init__.cpython-310.pyc
+│   │   │   └── sensors.cpython-310.pyc
+│   │   └── sensors.py
+│   ├── robot_brain.py
+│   └── urdf
+├── session4
+│   ├── Dockerfile
+│   ├── enter_container.sh
+│   ├── robot_bringup
+│   │   ├── CMakeLists.txt
+│   │   ├── launch
+│   │   │   ├── __pycache__
+│   │   │   │   └── robot.launch.cpython-310.pyc
+│   │   │   └── robot.launch.py
+│   │   ├── package.xml
+│   │   └── worlds
+│   │       ├── maze_1.world
+│   │       ├── maze_2.world
+│   │       └── maze_3.world
+│   └── start_container.sh
+├── session5
+│   ├── robot_brain.py
+│   ├── robot_control
+│   │   ├── package.xml
+│   │   ├── resource
+│   │   │   └── robot_control
+│   │   ├── robot_control
+│   │   │   ├── __init__.py
+│   │   │   └── robot_brain.py
+│   │   ├── setup.cfg
+│   │   ├── setup.py
+│   │   └── test
+│   │       ├── test_copyright.py
+│   │       ├── test_flake8.py
+│   │       └── test_pep257.py
+│   └── robot_run_ros
+│       ├── launch
+│       │   └── robot_run.launch.py
+│       ├── NOTICE.txt
+│       ├── package.xml
+│       ├── resource
+│       │   └── robot_run_ros
+│       ├── robot_arcade
+│       │   ├── assets
+│       │   │   └── upc_logo.png
+│       │   ├── constants.py
+│       │   ├── game.py
+│       │   ├── __init__.py
+│       │   └── sensors.py
+│       ├── robot_run_ros
+│       │   ├── __init__.py
+│       │   └── robot_run_node.py
+│       ├── setup.cfg
+│       └── setup.py
+└── session6
+    └── robot_perception
+        ├── package.xml
+        ├── resource
+        │   └── robot_perception
+        ├── robot_perception
         │   ├── __init__.py
         │   ├── __pycache__
-        │   │   ├── constants.cpython-310.pyc
-        │   │   ├── game.cpython-310.pyc
         │   │   ├── __init__.cpython-310.pyc
-        │   │   └── sensors.cpython-310.pyc
-        │   └── sensors.py
-        ├── robot_brain.py
-        └── urdf
+        │   │   └── sensor_monitor.cpython-310.pyc
+        │   └── sensor_monitor.py
+        ├── setup.cfg
+        ├── setup.py
+        └── test
+            ├── test_copyright.py
+            ├── test_flake8.py
+            └── test_pep257.py
+
 
 ```
 
@@ -104,6 +172,78 @@ To be completed.
 # Session 5 - Connect the Mind of Your Robot
 To be completed.
 # Session 6 - Bring Intelligence to Your Robot
-To be completed.
+
+
+TO UPDATE THE CODE
+vitalii_jpl@servervitalii:~/ir_ws/src/vitalii_ERC/session4$ ./start_container.sh
+
+student@2abaf1dea0c0:~/ir_ws$ source /opt/ros/humble/setup.bash 
+			      colcon build
+			      source install/setup.bash
+			           
+			      
+
+>>> TERMINAL 1 (gazebo + rviz)		
+
+~/ir_ws/src/vitalii_ERC/session4$ ./start_container.sh
+
+source /opt/ros/humble/setup.bash
+
+source ~/ir_ws/install/setup.bash
+	
+ros2 launch robot_bringup robot.launch.py
+
+
+
+>>> TERMINAL 2 (cmd_vel)
+
+./enter_container.sh
+
+source /opt/ros/humble/setup.bash
+
+source ~/ir_ws/install/setup.bash
+
+ros2 run ros_gz_bridge parameter_bridge \
+'/cmd_vel@geometry_msgs/msg/Twist]ignition.msgs.Twist'
+
+
+
+>>> TERMINAL 3 (teleop_twist_keyboard)
+
+./enter_container.sh
+
+source /opt/ros/humble/setup.bash
+
+source ~/ir_ws/install/setup.bash
+
+ros2 run teleop_twist_keyboard teleop_twist_keyboard \
+--ros-args -r cmd_vel:=/cmd_vel	
+
+
+
+>>> TERMINAL 4 (lidar)
+
+./enter_container.sh
+
+source /opt/ros/humble/setup.bash
+
+source ~/ir_ws/install/setup.bash
+
+ros2 run ros_gz_bridge parameter_bridge \
+'/scan@sensor_msgs/msg/LaserScan[ignition.msgs.LaserScan' \
+--ros-args -p override_frame_id:=lidar_link
+
+
+>>> TERMINAL 5 (perception)
+
+./enter_container.sh
+
+source /opt/ros/humble/setup.bash
+
+cd ~/ir_ws
+
+source install/setup.bash
+
+ros2 run robot_perception sensor_monitor
 # Project
 not defined yet
