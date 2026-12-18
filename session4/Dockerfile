@@ -2,14 +2,17 @@ FROM ros:humble
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Install ROS 2 and Gazebo Fortress packages
+# ROS 2 and Gazebo dependencies
 RUN apt-get update && apt-get install -y \
     ros-humble-xacro \
     ros-humble-ros-gz \
     ros-humble-ign-ros2-control \
+    ros-humble-gz-ros2-control \
     ros-humble-rviz2 \
     ros-humble-rqt-graph \
     ros-humble-controller-manager \
+    ros-humble-joint-state-broadcaster \
+    ros-humble-ros2controlcli \
     ros-humble-robot-state-publisher \
     ros-humble-joint-state-publisher \
     ros-humble-joint-state-publisher-gui \
