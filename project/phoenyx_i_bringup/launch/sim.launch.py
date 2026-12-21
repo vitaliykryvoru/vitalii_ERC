@@ -109,6 +109,7 @@ def generate_launch_description():
         arguments=[
             "/clock@rosgraph_msgs/msg/Clock[ignition.msgs.Clock",
             "/scan@sensor_msgs/msg/LaserScan[ignition.msgs.LaserScan",
+            "/imu@sensor_msgs/msg/Imu[ignition.msgs.IMU",
         ],
         output="screen",
     )
@@ -119,6 +120,9 @@ def generate_launch_description():
         package="osr_gazebo",
         executable="osr_controller",
         output="screen",
+        parameters=[
+            {"use_sim_time": True},
+        ],
     )
 
        # Activate ROS 2 controllers after spawning the robot.
