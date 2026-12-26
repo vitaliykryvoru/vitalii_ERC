@@ -1,0 +1,45 @@
+exploration_manager:
+  ros__parameters:
+    use_sim_time: true
+    map_topic: /map
+    robot_frame: base_footprint
+    global_frame: map
+
+    # Route history and target selection
+    checkpoint_distance: 1.5
+    candidate_spacing: 0.5
+    max_candidates: 80
+    visited_radius: 0.7
+    goal_tolerance: 0.35
+    recheck_interval: 0.75
+
+    # Robot geometry and safety margins
+    footprint_length: 0.76
+    footprint_width: 0.66
+    wall_clearance: 0.20
+    goal_standoff_extra: 0.08
+    occupancy_threshold: 50
+    path_sample_spacing: 0.08
+
+    # Initial Old Point: search behind the robot, then validate with Nav2
+    initial_old_point_distance: 2.0
+    old_point_search_step: 0.20
+    minimum_old_point_distance: 0.60
+    old_point_route_clearance: 0.45
+    old_point_route_skip_start: 0.75
+
+    # Planner and navigation behavior
+    path_timeout_sec: 5.0
+    planning_cycle_timeout_sec: 12.0
+    replan_while_navigating: true
+    minimum_replan_interval: 1.0
+    minimum_goal_improvement: 0.35
+    minimum_goal_change_distance: 0.60
+    goal_width_tiebreaker: 0.01
+    frontier_width_weight: 0.01
+    dead_end_confirmations: 3
+    max_visited_goals: 500
+    failed_goal_retry_period: 30.0
+    startup_server_wait_log_period: 3.0
+
+    decision_log_path: /home/student/ir_ws/logs/phoenyx_decisions.jsonl

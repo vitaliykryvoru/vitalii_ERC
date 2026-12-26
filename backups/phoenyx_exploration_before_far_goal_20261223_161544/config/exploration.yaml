@@ -1,0 +1,34 @@
+exploration_manager:
+  ros__parameters:
+    use_sim_time: true
+    map_topic: /map
+    robot_frame: base_footprint
+    global_frame: map
+
+    # Simple exploration: farthest safe frontier, checked by Nav2.
+    checkpoint_distance: 2.0
+    candidate_spacing: 0.40
+    max_candidates: 80
+    visited_radius: 0.65
+    goal_tolerance: 0.35
+    recheck_interval: 1.0
+
+    # Keep the whole rover footprint inside known free space.
+    footprint_length: 0.76
+    footprint_width: 0.66
+    wall_clearance: 0.12
+    goal_standoff_extra: 0.08
+    occupancy_threshold: 50
+
+    path_timeout_sec: 4.0
+    planning_cycle_timeout_sec: 20.0
+    replan_while_navigating: false
+    minimum_replan_interval: 1.0
+    minimum_goal_improvement: 0.5
+    minimum_goal_change_distance: 0.75
+
+    dead_end_confirmations: 2
+    frontier_width_weight: 0.0
+    max_visited_goals: 300
+    failed_goal_retry_period: 15.0
+    decision_log_path: /home/student/ir_ws/logs/phoenyx_decisions.jsonl

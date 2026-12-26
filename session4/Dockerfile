@@ -21,6 +21,9 @@ RUN apt-get update && apt-get install -y \
     ros-humble-joint-trajectory-controller \
     ros-humble-urdf-tutorial \
     ros-humble-nav2-msgs \
+    ros-humble-navigation2 \
+    ros-humble-nav2-bringup \
+    ros-humble-visualization-msgs \
     ros-humble-slam-toolbox \
     ros-humble-teleop-twist-keyboard \
     python3-pygame \

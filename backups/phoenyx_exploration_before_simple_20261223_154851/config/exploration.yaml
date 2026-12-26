@@ -1,0 +1,53 @@
+exploration_manager:
+  ros__parameters:
+    use_sim_time: true
+    map_topic: /map
+    robot_frame: base_footprint
+    global_frame: map
+
+    # Exploration and checkpoint management
+    checkpoint_distance: 1.5
+    candidate_spacing: 0.5
+    max_candidates: 80
+    visited_radius: 0.7
+    goal_tolerance: 0.35
+    recheck_interval: 0.75
+
+    # Final goal clearance: check the whole rotated robot footprint plus margin.
+    footprint_length: 0.76
+    footprint_width: 0.66
+    wall_clearance: 0.20
+    goal_standoff_extra: 0.05
+    occupancy_threshold: 50
+
+    # Old Point return-route exclusion
+    old_point_route_clearance: 0.40
+    old_point_route_skip_start: 0.75
+
+    # Planning timeouts and controlled replanning while navigating
+    path_timeout_sec: 5.0
+    planning_cycle_timeout_sec: 20.0
+    navigation_server_timeout_sec: 1.0
+    replan_while_navigating: true
+    minimum_replan_interval: 1.0
+    minimum_goal_improvement: 0.50
+    minimum_goal_change_distance: 0.60
+
+    # Avoid declaring a dead end after a single empty scan
+    dead_end_confirmations: 3
+
+    # Small preference for wider frontier groups; path length remains primary.
+    frontier_width_weight: 0.001
+
+    max_visited_goals: 500
+    failed_goal_retry_period: 30.0
+    decision_log_path: /home/student/ir_ws/logs/phoenyx_decisions.jsonl
+
+    # Initial Old Point is placed behind the robot only if its full footprint
+    # is known-free on the SLAM map. The distance is reduced if needed.
+    initial_old_point_distance: 2.0
+    old_point_search_step: 0.2
+    old_point_min_distance: 0.6
+
+    # Additional safety sampling along every Nav2 path.
+    path_sample_spacing: 0.08

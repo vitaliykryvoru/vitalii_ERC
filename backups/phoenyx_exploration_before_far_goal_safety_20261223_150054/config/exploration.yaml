@@ -1,0 +1,57 @@
+exploration_manager:
+  ros__parameters:
+    use_sim_time: true
+    map_topic: /map
+    odom_topic: /osr/odom
+    imu_topic: /imu_plugin/out
+    robot_frame: base_footprint
+    global_frame: map
+
+    # Route history: create a checkpoint after 1.5 m of estimated chassis translation.
+    checkpoint_distance: 1.5
+    initial_old_point_distance: 2.0
+    old_point_goal_separation: 0.8
+    candidate_spacing: 0.5
+    max_candidates: 50
+    visited_radius: 0.7
+    goal_tolerance: 0.35
+    recheck_interval: 0.5
+
+    # Safe Goal Point: test the full rotated footprint plus a 20 cm margin.
+    footprint_length: 0.76
+    footprint_width: 0.66
+    wall_clearance: 0.20
+    goal_standoff_extra: 0.05
+    occupancy_threshold: 50
+
+    # Search nearby known-safe poses for the corridor centre.
+    center_search_lateral_range: 0.45
+    center_search_backward_range: 0.30
+    center_search_step: 0.15
+
+    # Ignore small odometry drift while the IMU reports a spin in place.
+    imu_spin_rate_threshold: 0.35
+    odom_spin_linear_speed_threshold: 0.02
+
+    # Old Point return-route exclusion.
+    old_point_route_clearance: 0.40
+    old_point_route_skip_start: 0.75
+
+    # Bounded planning and faster replanning during navigation.
+    path_timeout_sec: 3.5
+    planning_cycle_timeout_sec: 8.0
+    navigation_server_timeout_sec: 1.0
+    replan_while_navigating: true
+    minimum_replan_interval: 0.75
+    minimum_goal_improvement: 0.60
+    minimum_goal_change_distance: 0.75
+
+    # Avoid declaring a dead end after a single empty scan.
+    dead_end_confirmations: 2
+
+    # Small preference for wider frontier groups; path length remains primary.
+    frontier_width_weight: 0.10
+
+    max_visited_goals: 500
+    failed_goal_retry_period: 30.0
+    decision_log_path: /home/student/ir_ws/logs/phoenyx_decisions.jsonl

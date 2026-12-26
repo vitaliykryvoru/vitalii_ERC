@@ -38,7 +38,7 @@ def generate_launch_description():
 
     navigation = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            os.path.join(nav2_dir, 'launch', 'navigation_launch.py')
+            os.path.join(exploration_dir, 'launch', 'navigation_launch_guarded.launch.py')
         ),
         launch_arguments={
             'use_sim_time': 'true',
@@ -46,6 +46,24 @@ def generate_launch_description():
             'params_file': nav2_params,
             'use_composition': 'False',
         }.items()
+    )
+
+    boundary_guard = Node(
+        package='phoenyx_exploration',
+        executable='boundary_velocity_guard',
+        name='boundary_velocity_guard',
+        output='screen',
+        parameters=[{
+            'use_sim_time': True,
+            'global_frame': 'map',
+            'robot_frame': 'base_footprint',
+            'footprint_length': 0.76,
+            'footprint_width': 0.66,
+            'safety_margin': 0.05,
+            'command_timeout': 0.30,
+            'boundary_timeout': 1.50,
+            'control_frequency': 50.0,
+        }],
     )
 
     exploration_manager = Node(
@@ -59,5 +77,6 @@ def generate_launch_description():
     return LaunchDescription([
         slam,
         navigation,
+        boundary_guard,
         exploration_manager,
     ])

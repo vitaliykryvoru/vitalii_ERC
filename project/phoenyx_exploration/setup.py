@@ -26,6 +26,8 @@ setup(
     entry_points={
         'console_scripts': [
             'exploration_manager = phoenyx_exploration.exploration_manager:main',
+            'boundary_velocity_guard = phoenyx_exploration.boundary_velocity_guard:main',
+            'decision_analyzer = phoenyx_exploration.decision_analyzer:main',
         ],
     },
 )
