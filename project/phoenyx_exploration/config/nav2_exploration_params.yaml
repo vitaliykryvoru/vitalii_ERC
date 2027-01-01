@@ -1,358 +1,369 @@
-amcl: #
-  ros__parameters: 
-    use_sim_time: true
-    alpha1: 0.2
-    alpha2: 0.2
-    alpha3: 0.2
-    alpha4: 0.2
-    alpha5: 0.2
-    base_frame_id: base_footprint
-    beam_skip_distance: 0.5
-    beam_skip_error_threshold: 0.9
-    beam_skip_threshold: 0.3
-    do_beamskip: false
-    global_frame_id: map
-    lambda_short: 0.1
-    laser_likelihood_max_dist: 2.0
-    laser_max_range: 100.0
-    laser_min_range: -1.0
-    laser_model_type: likelihood_field
-    max_beams: 60
-    max_particles: 2000
-    min_particles: 500
-    odom_frame_id: odom
-    pf_err: 0.05
-    pf_z: 0.99
-    recovery_alpha_fast: 0.0
-    recovery_alpha_slow: 0.0
-    resample_interval: 1
-    robot_model_type: nav2_amcl::DifferentialMotionModel
-    save_pose_rate: 0.5
-    sigma_hit: 0.2
-    tf_broadcast: true
-    transform_tolerance: 1.0
-    update_min_a: 0.2
-    update_min_d: 0.25
-    z_hit: 0.5
-    z_max: 0.05
-    z_rand: 0.5
-    z_short: 0.05
-    scan_topic: /scan
-bt_navigator: #
-  ros__parameters:
-    use_sim_time: true
-    global_frame: map
-    robot_base_frame: base_footprint
-    odom_topic: /osr/odom
-    bt_loop_duration: 10
-    default_server_timeout: 20
-    wait_for_service_timeout: 1000
-    plugin_lib_names:
-    - nav2_compute_path_to_pose_action_bt_node
-    - nav2_compute_path_through_poses_action_bt_node
-    - nav2_smooth_path_action_bt_node
-    - nav2_follow_path_action_bt_node
-    - nav2_spin_action_bt_node
-    - nav2_wait_action_bt_node
-    - nav2_assisted_teleop_action_bt_node
-    - nav2_back_up_action_bt_node
-    - nav2_drive_on_heading_bt_node
-    - nav2_clear_costmap_service_bt_node
-    - nav2_is_stuck_condition_bt_node
-    - nav2_goal_reached_condition_bt_node
-    - nav2_goal_updated_condition_bt_node
-    - nav2_globally_updated_goal_condition_bt_node
-    - nav2_is_path_valid_condition_bt_node
-    - nav2_initial_pose_received_condition_bt_node
-    - nav2_reinitialize_global_localization_service_bt_node
-    - nav2_rate_controller_bt_node
-    - nav2_distance_controller_bt_node
-    - nav2_speed_controller_bt_node
-    - nav2_truncate_path_action_bt_node
-    - nav2_truncate_path_local_action_bt_node
-    - nav2_goal_updater_node_bt_node
-    - nav2_recovery_node_bt_node
-    - nav2_pipeline_sequence_bt_node
-    - nav2_round_robin_node_bt_node
-    - nav2_transform_available_condition_bt_node
-    - nav2_time_expired_condition_bt_node
-    - nav2_path_expiring_timer_condition
-    - nav2_distance_traveled_condition_bt_node
-    - nav2_single_trigger_bt_node
-    - nav2_goal_updated_controller_bt_node
-    - nav2_is_battery_low_condition_bt_node
-    - nav2_navigate_through_poses_action_bt_node
-    - nav2_navigate_to_pose_action_bt_node
-    - nav2_remove_passed_goals_action_bt_node
-    - nav2_planner_selector_bt_node
-    - nav2_controller_selector_bt_node
-    - nav2_goal_checker_selector_bt_node
-    - nav2_controller_cancel_bt_node
-    - nav2_path_longer_on_approach_bt_node
-    - nav2_wait_cancel_bt_node
-    - nav2_spin_cancel_bt_node
-    - nav2_back_up_cancel_bt_node
-    - nav2_assisted_teleop_cancel_bt_node
-    - nav2_drive_on_heading_cancel_bt_node
-    - nav2_is_battery_charging_condition_bt_node
-bt_navigator_navigate_through_poses_rclcpp_node:
-  ros__parameters:
-    use_sim_time: true
-bt_navigator_navigate_to_pose_rclcpp_node:
-  ros__parameters:
-    use_sim_time: true
-controller_server:
-  ros__parameters:
-    use_sim_time: true
-    controller_frequency: 20.0
-    min_x_velocity_threshold: 0.001
-    min_y_velocity_threshold: 0.001
-    min_theta_velocity_threshold: 0.001
-    failure_tolerance: 0.3
-    progress_checker_plugin: progress_checker
-    goal_checker_plugins:
-    - general_goal_checker
-    controller_plugins:
-    - FollowPath
-    progress_checker:
-      plugin: nav2_controller::SimpleProgressChecker
-      required_movement_radius: 0.5
-      movement_time_allowance: 10.0
-    general_goal_checker:
-      stateful: true
-      plugin: nav2_controller::SimpleGoalChecker
-      xy_goal_tolerance: 0.50
-      yaw_goal_tolerance: 0.25
-    FollowPath:
-      plugin: dwb_core::DWBLocalPlanner
-      debug_trajectory_details: true
-      min_vel_x: 0.0
-      min_vel_y: 0.0
-      max_vel_x: 5.0
-      max_vel_y: 0.0
-      max_vel_theta: 5.0
-      min_speed_xy: 0.0
-      max_speed_xy: 5.0
-      min_speed_theta: 0.0
-      acc_lim_x: 3.2
-      acc_lim_y: 0.0
-      acc_lim_theta: 0.8
-      decel_lim_x: -0.3
-      decel_lim_y: 0.0
-      decel_lim_theta: -0.8
-      vx_samples: 10
-      vy_samples: 1
-      vtheta_samples: 20
-      sim_time: 1.5
-      linear_granularity: 0.05
-      angular_granularity: 0.025
-      transform_tolerance: 0.2
-      xy_goal_tolerance: 0.25
-      trans_stopped_velocity: 0.05
-      short_circuit_trajectory_evaluation: true
-      stateful: true
-      critics:
-      - RotateToGoal
-      - Oscillation
-      - BaseObstacle
-      - GoalAlign
-      - PathAlign
-      - PathDist
-      - GoalDist
-      BaseObstacle.scale: 0.02
-      PathAlign.scale: 32.0
-      PathAlign.forward_point_distance: 0.1
-      GoalAlign.scale: 24.0
-      GoalAlign.forward_point_distance: 0.1
-      PathDist.scale: 32.0
-      GoalDist.scale: 24.0
-      RotateToGoal.scale: 32.0
-      RotateToGoal.slowing_factor: 5.0
-      RotateToGoal.lookahead_time: -1.0
-local_costmap:
-  local_costmap:
-    ros__parameters:
-      update_frequency: 5.0
-      publish_frequency: 2.0
-      global_frame: odom
-      robot_base_frame: base_footprint
-      use_sim_time: true
-      rolling_window: true
-      width: 3
-      height: 3
-      resolution: 0.05
-      plugins:
-      - voxel_layer
-      - inflation_layer
-      inflation_layer:
-        plugin: nav2_costmap_2d::InflationLayer
-        cost_scaling_factor: 2.0
-        inflation_radius: 0.30
-      voxel_layer:
-        plugin: nav2_costmap_2d::VoxelLayer
-        enabled: true
-        publish_voxel_map: true
-        origin_z: 0.0
-        z_resolution: 0.05
-        z_voxels: 16
-        max_obstacle_height: 2.0
-        mark_threshold: 0
-        observation_sources: scan
-        scan:
-          topic: /scan
-          max_obstacle_height: 2.0
-          clearing: true
-          marking: true
-          data_type: LaserScan
-          raytrace_max_range: 3.0
-          raytrace_min_range: 0.0
-          obstacle_max_range: 2.5
-          obstacle_min_range: 0.0
-      static_layer:
-        plugin: nav2_costmap_2d::StaticLayer
-        map_subscribe_transient_local: true
-      always_send_full_costmap: true
-      footprint: '[[0.38, 0.33], [0.38, -0.33], [-0.38, -0.33], [-0.38, 0.33]]'
-      footprint_padding: 0.03
-global_costmap:
-  global_costmap:
-    ros__parameters:
-      update_frequency: 1.0
-      publish_frequency: 1.0
-      global_frame: map
-      robot_base_frame: base_footprint
-      use_sim_time: true
-      resolution: 0.05
-      track_unknown_space: true
-      plugins:
-      - static_layer
-      - obstacle_layer
-      - inflation_layer
-      obstacle_layer:
-        plugin: nav2_costmap_2d::ObstacleLayer
-        enabled: true
-        observation_sources: scan
-        scan:
-          topic: /scan
-          max_obstacle_height: 2.0
-          clearing: true
-          marking: true
-          data_type: LaserScan
-          raytrace_max_range: 3.0
-          raytrace_min_range: 0.0
-          obstacle_max_range: 2.5
-          obstacle_min_range: 0.0
-      static_layer:
-        plugin: nav2_costmap_2d::StaticLayer
-        map_subscribe_transient_local: true
-      inflation_layer:
-        plugin: nav2_costmap_2d::InflationLayer
-        cost_scaling_factor: 2.0
-        inflation_radius: 0.30
-      always_send_full_costmap: true
-      footprint: '[[0.38, 0.33], [0.38, -0.33], [-0.38, -0.33], [-0.38, 0.33]]'
-      footprint_padding: 0.03
-map_server:
-  ros__parameters:
-    use_sim_time: true
-    yaml_filename: ''
-map_saver:
-  ros__parameters:
-    use_sim_time: true
-    save_map_timeout: 5.0
-    free_thresh_default: 0.25
-    occupied_thresh_default: 0.65
-    map_subscribe_transient_local: true
-planner_server:
-  ros__parameters:
-    expected_planner_frequency: 20.0
-    use_sim_time: true
-    planner_plugins:
-    - GridBased
-    GridBased:
-      plugin: nav2_navfn_planner/NavfnPlanner
-      tolerance: 0.5
-      use_astar: false
-      allow_unknown: true
-smoother_server:
-  ros__parameters:
-    use_sim_time: true
-    smoother_plugins:
-    - simple_smoother
-    simple_smoother:
-      plugin: nav2_smoother::SimpleSmoother
-      tolerance: 1.0e-10
-      max_its: 1000
-      do_refinement: true
-behavior_server:
-  ros__parameters:
-    costmap_topic: local_costmap/costmap_raw
-    footprint_topic: local_costmap/published_footprint
-    cycle_frequency: 10.0
-    behavior_plugins:
-    - spin
-    - backup
-    - drive_on_heading
-    - assisted_teleop
-    - wait
-    spin:
-      plugin: nav2_behaviors/Spin
-    backup:
-      plugin: nav2_behaviors/BackUp
-    drive_on_heading:
-      plugin: nav2_behaviors/DriveOnHeading
-    wait:
-      plugin: nav2_behaviors/Wait
-    assisted_teleop:
-      plugin: nav2_behaviors/AssistedTeleop
-    global_frame: odom
-    robot_base_frame: base_footprint
-    transform_tolerance: 0.1
-    use_sim_time: true
-    simulate_ahead_time: 2.0
-    max_rotational_vel: 1.0
-    min_rotational_vel: 0.4
-    rotational_acc_lim: 3.2
-robot_state_publisher:
-  ros__parameters:
-    use_sim_time: true
-waypoint_follower:
-  ros__parameters:
-    use_sim_time: true
-    loop_rate: 20
-    stop_on_failure: false
-    waypoint_task_executor_plugin: wait_at_waypoint
-    wait_at_waypoint:
-      plugin: nav2_waypoint_follower::WaitAtWaypoint
-      enabled: true
-      waypoint_pause_duration: 200
-velocity_smoother:
-  ros__parameters:
-    use_sim_time: true
-    smoothing_frequency: 20.0
-    scale_velocities: false
-    feedback: OPEN_LOOP
-    max_velocity:
-    - 5.0
-    - 0.0
-    - 2.0
-    min_velocity:
-    - -5.0
-    - 0.0
-    - -2.0
-    max_accel:
-    - 3.2
-    - 0.0
-    - 0.8
-    max_decel:
-    - -3.2
-    - 0.0
-    - -0.8
-    odom_topic: /osr/odom
-    odom_duration: 0.1
-    deadband_velocity:
-    - 0.0
-    - 0.0
-    - 0.0
-    velocity_timeout: 1.0
+# Phoenyx-I: повна конфігурація Nav2 для ROS 2 Humble 1.1.20. # Призначення файлу.
+# Планувальник: Smac Hybrid-A* з моделлю руху Dubins; локальний контролер: Regulated Pure Pursuit. # Основна архітектура.
 
+amcl: # AMCL залишено для сумісності зі стандартним Nav2 bringup; у режимі SLAM він не використовується.
+  ros__parameters: # Початок параметрів AMCL.
+    use_sim_time: true # Використовувати симуляційний час.
+    alpha1: 0.2 # Шум обертання від обертання.
+    alpha2: 0.2 # Шум обертання від поступального руху.
+    alpha3: 0.2 # Шум поступального руху від поступального руху.
+    alpha4: 0.2 # Шум поступального руху від обертання.
+    alpha5: 0.2 # Додатковий параметр шуму моделі руху.
+    base_frame_id: base_footprint # Система координат основи робота.
+    beam_skip_distance: 0.5 # Відстань для пропуску невідповідних променів.
+    beam_skip_error_threshold: 0.9 # Допустимий поріг помилок пропуску променів.
+    beam_skip_threshold: 0.3 # Частка променів для активації пропуску.
+    do_beamskip: false # Не використовувати beam skipping.
+    global_frame_id: map # Глобальна система координат.
+    lambda_short: 0.1 # Параметр коротких вимірювань лазера.
+    laser_likelihood_max_dist: 2.0 # Максимальна відстань впливу лазерного вимірювання.
+    laser_max_range: 100.0 # Максимальна дальність лазера для AMCL.
+    laser_min_range: -1.0 # Автоматично визначати мінімальну дальність лазера.
+    laser_model_type: likelihood_field # Модель лазерного сенсора.
+    max_beams: 60 # Максимальна кількість променів для оцінювання.
+    max_particles: 2000 # Максимальна кількість частинок локалізації.
+    min_particles: 500 # Мінімальна кількість частинок локалізації.
+    odom_frame_id: odom # Система координат одометрії.
+    pf_err: 0.05 # Допустима похибка фільтра частинок.
+    pf_z: 0.99 # Коефіцієнт довірчої області фільтра.
+    recovery_alpha_fast: 0.0 # Вимкнути швидке відновлення AMCL.
+    recovery_alpha_slow: 0.0 # Вимкнути повільне відновлення AMCL.
+    resample_interval: 1 # Перераховувати частинки на кожному циклі.
+    robot_model_type: nav2_amcl::DifferentialMotionModel # Модель AMCL; у SLAM-режимі цей вузол не є джерелом локалізації.
+    save_pose_rate: 0.5 # Частота збереження пози AMCL.
+    sigma_hit: 0.2 # Стандартне відхилення моделі точного вимірювання.
+    tf_broadcast: true # Дозволити AMCL публікувати TF.
+    transform_tolerance: 1.0 # Допуск часової похибки TF.
+    update_min_a: 0.2 # Мінімальна зміна кута для оновлення AMCL.
+    update_min_d: 0.25 # Мінімальне переміщення для оновлення AMCL.
+    z_hit: 0.5 # Вага точних лазерних вимірювань.
+    z_max: 0.05 # Вага максимальних вимірювань.
+    z_rand: 0.5 # Вага випадкових вимірювань.
+    z_short: 0.05 # Вага коротких вимірювань.
+    scan_topic: /scan # Топік лазерного сканера.
+
+bt_navigator: # Вузол навігаційного Behavior Tree.
+  ros__parameters: # Параметри BT Navigator.
+    use_sim_time: true # Використовувати симуляційний час.
+    global_frame: map # Глобальна система координат BT Navigator.
+    robot_base_frame: base_footprint # Система координат робота.
+    odom_topic: /osr/odom # Топік одометрії робота.
+    bt_loop_duration: 10 # Період циклу Behavior Tree у мілісекундах.
+    default_server_timeout: 20 # Час очікування серверів у мілісекундах.
+    wait_for_service_timeout: 1000 # Максимальний час очікування сервісу у мілісекундах.
+    plugin_lib_names: # Список BT-плагінів, які завантажуються.
+      - nav2_compute_path_to_pose_action_bt_node # Побудова шляху до однієї цілі.
+      - nav2_compute_path_through_poses_action_bt_node # Побудова шляху через кілька цілей.
+      - nav2_smooth_path_action_bt_node # Згладжування шляху.
+      - nav2_follow_path_action_bt_node # Виконання заданого шляху.
+      - nav2_spin_action_bt_node # Дія обертання для recovery-поведінки, не для звичайного завершення цілі.
+      - nav2_wait_action_bt_node # Дія очікування.
+      - nav2_assisted_teleop_action_bt_node # Допоміжне ручне керування.
+      - nav2_back_up_action_bt_node # Рух назад як recovery-поведінка.
+      - nav2_drive_on_heading_bt_node # Рух у заданому напрямку.
+      - nav2_clear_costmap_service_bt_node # Очищення costmap через сервіс.
+      - nav2_is_stuck_condition_bt_node # Перевірка, чи застряг робот.
+      - nav2_goal_reached_condition_bt_node # Перевірка досягнення цілі.
+      - nav2_goal_updated_condition_bt_node # Перевірка оновлення цілі.
+      - nav2_globally_updated_goal_condition_bt_node # Перевірка глобального оновлення цілі.
+      - nav2_is_path_valid_condition_bt_node # Перевірка валідності шляху.
+      - nav2_initial_pose_received_condition_bt_node # Перевірка отримання початкової пози.
+      - nav2_reinitialize_global_localization_service_bt_node # Повторна ініціалізація глобальної локалізації.
+      - nav2_rate_controller_bt_node # Контроль частоти виконання BT-гілки.
+      - nav2_distance_controller_bt_node # Контроль BT-гілки за пройденою відстанню.
+      - nav2_speed_controller_bt_node # Контроль BT-гілки за швидкістю.
+      - nav2_truncate_path_action_bt_node # Обрізання шляху.
+      - nav2_truncate_path_local_action_bt_node # Локальне обрізання шляху.
+      - nav2_goal_updater_node_bt_node # Оновлення цілі в BT.
+      - nav2_recovery_node_bt_node # Виконання recovery-гілок.
+      - nav2_pipeline_sequence_bt_node # Послідовне виконання паралельних BT-етапів.
+      - nav2_round_robin_node_bt_node # Почерговий вибір recovery-дій.
+      - nav2_transform_available_condition_bt_node # Перевірка доступності TF.
+      - nav2_time_expired_condition_bt_node # Перевірка завершення часу.
+      - nav2_path_expiring_timer_condition # Перевірка часу актуальності шляху.
+      - nav2_distance_traveled_condition_bt_node # Перевірка пройденої відстані.
+      - nav2_single_trigger_bt_node # Одноразовий тригер BT.
+      - nav2_goal_updated_controller_bt_node # Керування оновленням цілі.
+      - nav2_is_battery_low_condition_bt_node # Перевірка низького заряду.
+      - nav2_navigate_through_poses_action_bt_node # Навігація через послідовність поз.
+      - nav2_navigate_to_pose_action_bt_node # Навігація до однієї пози.
+      - nav2_remove_passed_goals_action_bt_node # Видалення вже пройдених цілей.
+      - nav2_planner_selector_bt_node # Вибір планувальника.
+      - nav2_controller_selector_bt_node # Вибір локального контролера.
+      - nav2_goal_checker_selector_bt_node # Вибір перевірки досягнення цілі.
+      - nav2_controller_cancel_bt_node # Скасування роботи контролера.
+      - nav2_path_longer_on_approach_bt_node # Перевірка довжини шляху на підході.
+      - nav2_wait_cancel_bt_node # Скасування очікування.
+      - nav2_spin_cancel_bt_node # Скасування recovery-обертання.
+      - nav2_back_up_cancel_bt_node # Скасування руху назад.
+      - nav2_assisted_teleop_cancel_bt_node # Скасування допоміжного керування.
+      - nav2_drive_on_heading_cancel_bt_node # Скасування руху за напрямком.
+      - nav2_is_battery_charging_condition_bt_node # Перевірка заряджання батареї.
+
+bt_navigator_navigate_through_poses_rclcpp_node: # Внутрішній вузол BT для кількох поз.
+  ros__parameters: # Параметри внутрішнього вузла.
+    use_sim_time: true # Використовувати симуляційний час.
+
+bt_navigator_navigate_to_pose_rclcpp_node: # Внутрішній вузол BT для однієї цілі.
+  ros__parameters: # Параметри внутрішнього вузла.
+    use_sim_time: true # Використовувати симуляційний час.
+
+controller_server: # Сервер локального контролера Nav2.
+  ros__parameters: # Параметри Controller Server.
+    use_sim_time: true # Використовувати симуляційний час.
+    controller_frequency: 20.0 # Частота обчислення команд руху, Гц.
+    min_x_velocity_threshold: 0.001 # Мінімальна значуща лінійна швидкість X.
+    min_y_velocity_threshold: 0.001 # Мінімальна значуща лінійна швидкість Y.
+    min_theta_velocity_threshold: 0.001 # Мінімальна значуща кутова швидкість.
+    failure_tolerance: 0.3 # Допустимий час короткочасної невдачі контролера.
+    progress_checker_plugin: progress_checker # Назва плагіна перевірки прогресу.
+    goal_checker_plugins: # Список перевірок досягнення цілі.
+      - general_goal_checker # Використовувати стандартний Goal Checker.
+    controller_plugins: # Список локальних контролерів.
+      - FollowPath # Назва активного локального контролера.
+    progress_checker: # Налаштування перевірки прогресу.
+      plugin: nav2_controller::SimpleProgressChecker # Стандартна перевірка руху.
+      required_movement_radius: 0.30 # Робот має пройти цю відстань для підтвердження прогресу, м.
+      movement_time_allowance: 20.0 # Час без прогресу до повідомлення про застрягання, с.
+    general_goal_checker: # Налаштування досягнення цілі.
+      plugin: nav2_controller::SimpleGoalChecker # Стандартний перевіряльник пози.
+      stateful: true # Після входу в позиційну область не вимагати повторної перевірки XY.
+      xy_goal_tolerance: 0.25 # Допустима похибка положення цілі, м.
+      yaw_goal_tolerance: 3.14159 # Дозволити будь-яку кінцеву орієнтацію; не вимагати повороту на місці для завершення цілі.
+    FollowPath: # Налаштування Regulated Pure Pursuit.
+      plugin: nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController # Контролер для слідування криволінійному шляху.
+      desired_linear_vel: 0.25 # Базова бажана поступальна швидкість, м/с.
+      lookahead_dist: 0.70 # Базова відстань точки випередження, м.
+      min_lookahead_dist: 0.45 # Мінімальна відстань точки випередження, м.
+      max_lookahead_dist: 1.00 # Максимальна відстань точки випередження, м.
+      lookahead_time: 1.5 # Час для масштабування lookahead за швидкістю, с.
+      use_velocity_scaled_lookahead_dist: true # Змінювати lookahead залежно від швидкості.
+      min_approach_linear_velocity: 0.08 # Мінімальна швидкість під час підходу до цілі, м/с.
+      approach_velocity_scaling_dist: 0.60 # Відстань, на якій контролер починає знижувати швидкість біля цілі, м.
+      use_collision_detection: true # Перевіряти прогнозовану дугу руху на зіткнення.
+      max_allowed_time_to_collision_up_to_carrot: 1.5 # Горизонт перевірки зіткнення до lookahead-точки, с.
+      use_regulated_linear_velocity_scaling: true # Знижувати швидкість на кривих.
+      regulated_linear_scaling_min_radius: 0.70 # Радіус, нижче якого активніше знижується швидкість, м.
+      regulated_linear_scaling_min_speed: 0.08 # Мінімальна швидкість під час регулювання кривизни, м/с.
+      use_cost_regulated_linear_velocity_scaling: true # Знижувати швидкість поблизу дорогих клітин costmap.
+      cost_scaling_dist: 0.30 # Дистанція впливу вартості costmap, м.
+      cost_scaling_gain: 1.0 # Сила зниження швидкості за вартістю.
+      inflation_cost_scaling_factor: 2.0 # Має відповідати cost_scaling_factor шару inflation.
+      use_rotate_to_heading: false # Заборонити RPP повертати робота на місці перед рухом або біля цілі.
+      rotate_to_heading_angular_vel: 0.35 # Резервне значення швидкості повороту; не використовується при use_rotate_to_heading=false.
+      rotate_to_heading_min_angle: 0.785 # Поріг кута для повороту на місці; не використовується при use_rotate_to_heading=false.
+      max_angular_accel: 0.50 # Обмеження кутового прискорення контролера, рад/с².
+      allow_reversing: false # Не дозволяти задній хід; відповідає моделі Dubins.
+      transform_tolerance: 0.20 # Допуск трансформацій TF, с.
+      max_robot_pose_search_dist: 10.0 # Максимальна довжина пошуку пози робота на глобальному шляху, м.
+      use_interpolation: true # Інтерполювати пози на шляху для плавнішого стеження.
+
+local_costmap: # Локальна costmap для уникнення перешкод біля робота.
+  local_costmap: # Ім'я вузла локальної costmap.
+    ros__parameters: # Параметри локальної costmap.
+      update_frequency: 5.0 # Частота оновлення локальної costmap, Гц.
+      publish_frequency: 2.0 # Частота публікації локальної costmap, Гц.
+      global_frame: odom # Локальна costmap працює в одометричній системі координат.
+      robot_base_frame: base_footprint # Система координат основи робота.
+      use_sim_time: true # Використовувати симуляційний час.
+      rolling_window: true # Пересувати вікно costmap разом із роботом.
+      width: 3 # Ширина локального вікна, м.
+      height: 3 # Висота локального вікна, м.
+      resolution: 0.05 # Розмір клітини costmap, м.
+      plugins: # Шари локальної costmap.
+        - voxel_layer # 3D voxel-шар для лазерних перешкод.
+        - inflation_layer # Шар розширення перешкод.
+      voxel_layer: # Налаштування voxel-шару.
+        plugin: nav2_costmap_2d::VoxelLayer # Тип шару перешкод.
+        enabled: true # Увімкнути voxel-шар.
+        publish_voxel_map: true # Публікувати voxel-карту для діагностики.
+        origin_z: 0.0 # Нижня висота voxel-карти, м.
+        z_resolution: 0.05 # Вертикальний розмір voxel, м.
+        z_voxels: 16 # Кількість вертикальних voxel-рівнів.
+        max_obstacle_height: 2.0 # Максимальна висота перешкоди, м.
+        mark_threshold: 0 # Поріг позначення зайнятої клітини.
+        observation_sources: scan # Джерело сенсорних даних.
+        scan: # Параметри лазерного сканера.
+          topic: /scan # Топік LaserScan.
+          max_obstacle_height: 2.0 # Максимальна висота перешкоди, м.
+          clearing: true # Очищати клітини променями, що проходять крізь них.
+          marking: true # Позначати перешкоди за лазерними поверненнями.
+          data_type: LaserScan # Тип повідомлень сенсора.
+          raytrace_max_range: 3.0 # Максимальна дальність очищення, м.
+          raytrace_min_range: 0.0 # Мінімальна дальність очищення, м.
+          obstacle_max_range: 2.5 # Максимальна дальність позначення перешкод, м.
+          obstacle_min_range: 0.0 # Мінімальна дальність позначення перешкод, м.
+      inflation_layer: # Налаштування розширення перешкод.
+        plugin: nav2_costmap_2d::InflationLayer # Тип шару inflation.
+        cost_scaling_factor: 2.0 # Швидкість спадання вартості від перешкоди.
+        inflation_radius: 0.30 # Радіус розширення перешкод, м.
+      always_send_full_costmap: true # Публікувати повну costmap.
+      footprint: '[[0.38, 0.33], [0.38, -0.33], [-0.38, -0.33], [-0.38, 0.33]]' # Прямокутний footprint 0.76 × 0.66 м.
+      footprint_padding: 0.03 # Додатковий запас навколо footprint, м.
+
+global_costmap: # Глобальна costmap для планування маршруту.
+  global_costmap: # Ім'я вузла глобальної costmap.
+    ros__parameters: # Параметри глобальної costmap.
+      update_frequency: 1.0 # Частота оновлення глобальної costmap, Гц.
+      publish_frequency: 1.0 # Частота публікації глобальної costmap, Гц.
+      global_frame: map # Глобальна система координат SLAM.
+      robot_base_frame: base_footprint # Система координат робота.
+      use_sim_time: true # Використовувати симуляційний час.
+      resolution: 0.05 # Розмір клітини глобальної costmap, м.
+      track_unknown_space: true # Зберігати невідомі області як unknown.
+      plugins: # Шари глобальної costmap.
+        - static_layer # Карта, отримана від SLAM.
+        - obstacle_layer # Додаткові лазерні перешкоди.
+        - inflation_layer # Розширення перешкод з урахуванням безпечної відстані.
+      obstacle_layer: # Налаштування шару лазерних перешкод.
+        plugin: nav2_costmap_2d::ObstacleLayer # Тип шару перешкод.
+        enabled: true # Увімкнути шар.
+        observation_sources: scan # Джерело сенсорних даних.
+        scan: # Параметри лазерного сканера.
+          topic: /scan # Топік LaserScan.
+          max_obstacle_height: 2.0 # Максимальна висота перешкод, м.
+          clearing: true # Очищати вільні ділянки променями лазера.
+          marking: true # Позначати зайняті ділянки.
+          data_type: LaserScan # Тип повідомлень сенсора.
+          raytrace_max_range: 3.0 # Максимальна дальність очищення, м.
+          raytrace_min_range: 0.0 # Мінімальна дальність очищення, м.
+          obstacle_max_range: 2.5 # Максимальна дальність позначення перешкод, м.
+          obstacle_min_range: 0.0 # Мінімальна дальність позначення перешкод, м.
+      static_layer: # Налаштування шару карти SLAM.
+        plugin: nav2_costmap_2d::StaticLayer # Тип шару статичної карти.
+        map_subscribe_transient_local: true # Підписуватися на карту з transient-local QoS.
+      inflation_layer: # Налаштування розширення перешкод.
+        plugin: nav2_costmap_2d::InflationLayer # Тип шару inflation.
+        cost_scaling_factor: 2.0 # Швидкість спадання вартості від перешкоди.
+        inflation_radius: 0.30 # Радіус розширення перешкод, м.
+      always_send_full_costmap: true # Публікувати повну costmap.
+      footprint: '[[0.38, 0.33], [0.38, -0.33], [-0.38, -0.33], [-0.38, 0.33]]' # Прямокутний footprint 0.76 × 0.66 м.
+      footprint_padding: 0.03 # Додатковий запас навколо footprint, м.
+
+map_server: # Сервер збереженої карти; для поточного SLAM-режиму не є джерелом карти.
+  ros__parameters: # Параметри map_server.
+    use_sim_time: true # Використовувати симуляційний час.
+    yaml_filename: '' # Не завантажувати попередньо збережену карту.
+
+map_saver: # Сервер збереження карти; автоматичне збереження не запускається цим файлом.
+  ros__parameters: # Параметри map_saver.
+    use_sim_time: true # Використовувати симуляційний час.
+    save_map_timeout: 5.0 # Тайм-аут операції збереження карти, с.
+    free_thresh_default: 0.25 # Поріг вільної клітини під час збереження.
+    occupied_thresh_default: 0.65 # Поріг зайнятої клітини під час збереження.
+    map_subscribe_transient_local: true # QoS для отримання карти.
+
+planner_server: # Сервер глобального планувальника.
+  ros__parameters: # Параметри Planner Server.
+    expected_planner_frequency: 5.0 # Очікувана частота запитів планувальника, Гц.
+    use_sim_time: true # Використовувати симуляційний час.
+    planner_plugins: # Список глобальних планувальників.
+      - GridBased # Ім'я активного планувальника.
+    GridBased: # Налаштування Smac Hybrid-A*.
+      plugin: nav2_smac_planner/SmacPlannerHybrid # Плагін Hybrid-A*.
+      tolerance: 0.25 # Допуск позиційного наближення до цілі, м.
+      downsample_costmap: false # Не зменшувати роздільність costmap.
+      downsampling_factor: 1 # Залишити початкову роздільність.
+      allow_unknown: true # Дозволити маршруту проходити через unknown-клітини.
+      max_iterations: 1000000 # Максимальна кількість ітерацій пошуку.
+      max_on_approach_iterations: 1000 # Максимальні ітерації точного підходу до цілі.
+      max_planning_time: 5.0 # Максимальний час пошуку та згладжування, с.
+      motion_model_for_search: DUBIN # Рух тільки вперед із обмеженим радіусом повороту.
+      angle_quantization_bins: 72 # Кількість дискретних напрямків орієнтації.
+      minimum_turning_radius: 0.70 # Мінімальний радіус повороту центра робота, м; консервативний запас до розрахункових 0.652 м.
+      analytic_expansion_ratio: 3.5 # Частота спроб аналітичного з'єднання з ціллю.
+      analytic_expansion_max_length: 2.0 # Максимальна довжина аналітичного сегмента, м.
+      reverse_penalty: 2.0 # Штраф реверсу; Dubins його не використовує, залишено явним параметром.
+      change_penalty: 0.1 # Штраф зміни типу рухового примітива.
+      non_straight_penalty: 1.2 # Невеликий штраф поворотним примітивам.
+      cost_penalty: 2.0 # Вплив вартості клітин costmap на вибір маршруту.
+      retrospective_penalty: 0.015 # Невеликий штраф для ретроспективного пошуку.
+      lookup_table_size: 20.0 # Розмір таблиці евристики Dubins, м.
+      cache_obstacle_heuristic: false # Не кешувати евристику; карта SLAM може часто змінюватися.
+      smooth_path: true # Згладжувати шлях із дотриманням обмеження кривизни.
+
+smoother_server: # Окремий сервер згладжування шляхів Nav2.
+  ros__parameters: # Параметри Smoother Server.
+    use_sim_time: true # Використовувати симуляційний час.
+    smoother_plugins: # Список плагінів згладжування.
+      - simple_smoother # Назва стандартного згладжувача.
+    simple_smoother: # Налаштування SimpleSmoother.
+      plugin: nav2_smoother::SimpleSmoother # Тип згладжувача.
+      tolerance: 1.0e-10 # Допуск збіжності згладжування.
+      max_its: 1000 # Максимальна кількість ітерацій.
+      do_refinement: true # Повторно уточнювати результат згладжування.
+
+behavior_server: # Сервер recovery-поведінки та допоміжних дій.
+  ros__parameters: # Параметри Behavior Server.
+    costmap_topic: local_costmap/costmap_raw # Топік сирої локальної costmap.
+    footprint_topic: local_costmap/published_footprint # Топік поточного footprint.
+    cycle_frequency: 10.0 # Частота циклу Behavior Server, Гц.
+    behavior_plugins: # Доступні recovery-плагіни.
+      - spin # Обертання на місці як recovery, не як фінальне вирівнювання цілі.
+      - backup # Рух назад як recovery.
+      - drive_on_heading # Рух у заданому напрямку.
+      - assisted_teleop # Допоміжне ручне керування.
+      - wait # Очікування.
+    spin: # Налаштування Spin.
+      plugin: nav2_behaviors/Spin # Тип поведінки обертання.
+    backup: # Налаштування BackUp.
+      plugin: nav2_behaviors/BackUp # Тип поведінки руху назад.
+    drive_on_heading: # Налаштування DriveOnHeading.
+      plugin: nav2_behaviors/DriveOnHeading # Тип поведінки руху за напрямком.
+    wait: # Налаштування Wait.
+      plugin: nav2_behaviors/Wait # Тип поведінки очікування.
+    assisted_teleop: # Налаштування AssistedTeleop.
+      plugin: nav2_behaviors/AssistedTeleop # Тип поведінки допоміжного керування.
+    global_frame: odom # Система координат recovery-поведінок.
+    robot_base_frame: base_footprint # Система координат робота.
+    transform_tolerance: 0.1 # Допуск TF, с.
+    use_sim_time: true # Використовувати симуляційний час.
+    simulate_ahead_time: 2.0 # Горизонт симуляції поведінки, с.
+    max_rotational_vel: 0.35 # Максимальна швидкість recovery-обертання, рад/с.
+    min_rotational_vel: 0.10 # Мінімальна швидкість recovery-обертання, рад/с.
+    rotational_acc_lim: 0.50 # Кутове прискорення recovery-поведінки, рад/с².
+
+robot_state_publisher: # Публікація TF-дерева моделі робота.
+  ros__parameters: # Параметри Robot State Publisher.
+    use_sim_time: true # Використовувати симуляційний час.
+
+waypoint_follower: # Сервер проходження списку waypoint-цілей.
+  ros__parameters: # Параметри Waypoint Follower.
+    use_sim_time: true # Використовувати симуляційний час.
+    loop_rate: 20 # Частота циклу waypoint follower, Гц.
+    stop_on_failure: false # Не зупиняти весь список через одну невдалу точку.
+    waypoint_task_executor_plugin: wait_at_waypoint # Назва виконавця задач на waypoint.
+    wait_at_waypoint: # Налаштування очікування на waypoint.
+      plugin: nav2_waypoint_follower::WaitAtWaypoint # Тип виконавця очікування.
+      enabled: true # Увімкнути очікування.
+      waypoint_pause_duration: 200 # Тривалість паузи на waypoint, мс.
+
+velocity_smoother: # Фільтр швидкості між Nav2 і драйвером робота.
+  ros__parameters: # Параметри Velocity Smoother.
+    use_sim_time: true # Використовувати симуляційний час.
+    smoothing_frequency: 20.0 # Частота згладжування команд, Гц.
+    scale_velocities: false # Не змінювати пропорційно всі компоненти швидкості.
+    feedback: OPEN_LOOP # Використовувати попередню команду як оцінку швидкості.
+    max_velocity: # Максимальні швидкості [linear.x, linear.y, angular.z].
+      - 0.25 # Максимальна поступальна швидкість уперед, м/с.
+      - 0.0 # Заборонити бокову швидкість.
+      - 0.35 # Максимальна кутова швидкість, рад/с.
+    min_velocity: # Мінімальні швидкості [linear.x, linear.y, angular.z].
+      - 0.0 # Заборонити рух назад у звичайному навігаційному режимі.
+      - 0.0 # Заборонити бокову швидкість.
+      - -0.35 # Мінімальна кутова швидкість, рад/с.
+    max_accel: # Максимальні прискорення за компонентами.
+      - 0.25 # Максимальне поступальне прискорення, м/с².
+      - 0.0 # Бокове прискорення не використовується.
+      - 0.50 # Максимальне кутове прискорення, рад/с².
+    max_decel: # Максимальні гальмівні прискорення за компонентами.
+      - -0.25 # Максимальне поступальне уповільнення, м/с².
+      - 0.0 # Бокове уповільнення не використовується.
+      - -0.50 # Максимальне кутове уповільнення, рад/с².
+    odom_topic: /osr/odom # Топік одометрії для режиму closed-loop, якщо він буде обраний.
+    odom_duration: 0.1 # Вік одометричного вимірювання, с.
+    deadband_velocity: # Мінімальні значення команд, які не відкидаються як deadband.
+      - 0.0 # Deadband лінійної швидкості X.
+      - 0.0 # Deadband лінійної швидкості Y.
+      - 0.0 # Deadband кутової швидкості.
+    velocity_timeout: 1.0 # Час без нової команди до автоматичної зупинки, с.

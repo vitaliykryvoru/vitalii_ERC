@@ -1,42 +1,21 @@
-exploration_manager:
-  ros__parameters:
-    use_sim_time: true
-    map_topic: /map
-    robot_frame: base_footprint
-    global_frame: map
-
-    # Route history and target selection
-    checkpoint_distance: 1.5
-    candidate_spacing: 0.5
-    max_candidates: 80
-    visited_radius: 0.7
-    goal_tolerance: 0.35
-    recheck_interval: 0.75
-
-    # Robot geometry and safety margins
-    footprint_length: 0.76
-    footprint_width: 0.66
-    wall_clearance: 0.20
-    goal_standoff_extra: 0.08
-    occupancy_threshold: 50
-    path_sample_spacing: 0.08
-
-    # Old Point: fixed direction reference, exactly 2 m behind startup pose
-    # It is never a navigation goal. A 90-degree sector toward it is forbidden.
-    initial_old_point_distance: 2.0
-
-    # Planner and navigation behavior
-    path_timeout_sec: 5.0
-    planning_cycle_timeout_sec: 12.0
-    replan_while_navigating: true
-    minimum_replan_interval: 0.25
-    minimum_goal_improvement: 0.05
-    minimum_goal_change_distance: 0.0
-    goal_width_tiebreaker: 0.01
-    frontier_width_weight: 0.01
-    dead_end_confirmations: 3
-    max_visited_goals: 500
-    failed_goal_retry_period: 30.0
-    startup_server_wait_log_period: 3.0
-
-    decision_log_path: /home/student/ir_ws/logs/phoenyx_decisions.jsonl
+# Параметри вузла Exploration Manager для нового алгоритму пошуку цілей. # Пояснює призначення цього конфігураційного файла.
+exploration_manager: # Назва ROS 2 вузла, якому передаються параметри нижче.
+  ros__parameters: # Початок набору параметрів ROS 2.
+    use_sim_time: true # Використовувати симуляційний час у Gazebo та сумісних вузлах.
+    global_frame: map # Глобальна система координат SLAM, у якій вибираються цілі.
+    robot_frame: base_footprint # Система координат центра робота для вимірювання відстані до цілей.
+    scan_topic: /scan # Топік актуальних вимірювань LiDAR.
+    global_costmap_topic: /global_costmap/costmap_raw # Топік сирої Global Costmap Nav2 зі значеннями 0–255.
+    candidate_diameter: 0.05 # Діаметр кандидатної точки 5 см; має дорівнювати resolution Global Costmap.
+    free_cost_value: 0 # Допускаються лише клітинки з нульовою вартістю Costmap.
+    lidar_endpoint_margin: 0.025 # Не розміщувати центр точки ближче 2,5 см до кінця виміряного променя.
+    scan_max_age_sec: 1.0 # Максимальний допустимий вік LiDAR-сканування, секунди.
+    costmap_max_age_sec: 2.0 # Максимальний допустимий вік Global Costmap, секунди.
+    recheck_interval: 1.0 # Період оновлення списку допустимих точок, секунди.
+    planner_id: '' # Порожнє значення використовує планувальник Nav2 за замовчуванням.
+    footprint_length: 0.76 # Довжина корпуса, потрібна для геометрії забороненої межі.
+    footprint_width: 0.66 # Ширина корпуса, потрібна лише для геометрії забороненої межі.
+    boundary_extra_offset: 0.10 # Додатковий відступ 10 см позаду корпуса під час створення межі.
+    boundary_update_extra: 0.20 # Оновлювати межу після руху на довжину корпуса плюс 20 см.
+    boundary_safety_margin: 0.02 # Залишати 2 см додаткового запасу корпуса до забороненої межі.
+    boundary_line_length: 100.0 # Довжина лінії забороненої межі, що відображається в RViz2, метри.
